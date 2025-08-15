@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Ogbonna Medicals</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <style>
+        :root {
+            --primary: #4169E1;
+            --primary-foreground: #ffffff;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        
+        /* Custom animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) scale(1); opacity: 0; }
+        }
+        
+        @keyframes slideInLeft {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideInUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes slideInDown {
+            from { transform: translateY(-100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes scaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        @keyframes heroTitle {
+            from { transform: translateY(100px) scale(0.8); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes rotate-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes decorativeFloat1 {
+            0%, 100% { transform: translateY(-30px) rotate(0deg) scale(1); }
+            50% { transform: translateY(30px) rotate(180deg) scale(1.2); }
+        }
+        
+        @keyframes decorativeFloat2 {
+            0%, 100% { transform: translateY(30px) rotate(360deg) scale(1.2); }
+            50% { transform: translateY(-30px) rotate(180deg) scale(1); }
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .animate-particle {
+            animation: floatParticle linear infinite;
+        }
+        
+        .animate-slide-in-left {
+            animation: slideInLeft 0.8s ease-out;
+        }
+        
+        .animate-slide-in-right {
+            animation: slideInRight 0.8s ease-out;
+        }
+        
+        .animate-slide-in-up {
+            animation: slideInUp 0.6s ease-out;
+        }
+        
+        .animate-slide-in-down {
+            animation: slideInDown 0.6s ease-out;
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .animate-scale-in {
+            animation: scaleIn 0.6s ease-out;
+        }
+        
+        .animate-hero-title {
+            animation: heroTitle 1s ease-out;
+        }
+        
+        .animate-bounce-slow {
+            animation: bounce-slow 3s ease-in-out infinite;
+        }
+        
+        .animate-rotate-slow {
+            animation: rotate-slow 20s linear infinite;
+        }
+        
+        .animate-decorative-1 {
+            animation: decorativeFloat1 8s ease-in-out infinite;
+        }
+        
+        .animate-decorative-2 {
+            animation: decorativeFloat2 6s ease-in-out infinite 2s;
+        }
+        
+        /* Floating particles */
+        .particles-container {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: rgba(65, 105, 225, 0.2);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        /* Mobile menu transition */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+            opacity: 0;
+        }
+        
+        .mobile-menu.active {
+            max-height: 500px;
+            opacity: 1;
+        }
+        
+        /* Testimonial slider */
+        .testimonial-item {
+            opacity: 0;
+            transform: translateX(100px);
+            transition: all 0.5s ease-in-out;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            left: 0;
+        }
+        
+        .testimonial-item.active {
+            opacity: 1;
+            transform: translateX(0);
+            position: relative;
+        }
+        
+        /* Hover effects */
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.05);
+        }
+        
+        .hover-icon-rotate {
+            transition: transform 0.5s ease;
+        }
+        
+        .hover-icon-rotate:hover {
+            transform: scale(1.2) rotate(360deg);
+        }
+        
+        /* Intersection Observer animation classes */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .animate-on-scroll-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .animate-on-scroll-left.animated {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .animate-on-scroll-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .animate-on-scroll-right.animated {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .animate-on-scroll-scale {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.6s ease-out;
+        }
+        
+        .animate-on-scroll-scale.animated {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        /* Background parallax */
+        .parallax-bg {
+            transform: translateY(var(--scroll-y, 0));
+        }
+        
+        /* Button animations */
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #3557c7;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(65, 105, 225, 0.3);
+        }
+        
+        /* Card hover effects */
+        .card-hover {
+            transition: all 0.5s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        /* Team member card overlay */
+        .team-card .overlay {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .team-card:hover .overlay {
+            opacity: 1;
+        }
+        
+        /* Navigation link hover */
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Social icon hover */
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: scale(1.3) rotate(360deg);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-white overflow-x-hidden">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-zinc-600/95 backdrop-blur-md shadow-lg border-b border-blue-200 animate-slide-in-down">
+        <div class="max-w-screen-xl mx-auto px-6 lg:px-12 py-5 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="index.html" class="text-white no-underline text-2xl font-bold hover-scale">
+                STANLEY MEDICALS
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-8">
+                <a href="index.html" class="nav-link text-blue-500 no-underline py-2 px-4 rounded-md transition-all duration-300 hover:bg-white hover:text-blue-600">Home</a>
+                <a href="about.html" class="nav-link text-blue-500 no-underline py-2 px-4 rounded-md transition-all duration-300 hover:bg-white hover:text-blue-600">About Us</a>
+                <a href="products.html" class="nav-link text-blue-500 no-underline py-2 px-4 rounded-md transition-all duration-300 hover:bg-white hover:text-blue-600">Products</a>
+                <a href="services.html" class="nav-link text-blue-500 no-underline py-2 px-4 rounded-md transition-all duration-300 hover:bg-white hover:text-blue-600">Services</a>
+                <a href="contact.html" class="nav-link text-blue-500 no-underline py-2 px-4 rounded-md transition-all duration-300 hover:bg-white hover:text-blue-600">Contact</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="lg:hidden p-2 cursor-pointer text-blue-500 text-2xl hover-scale">
+                <i data-lucide="menu" class="w-6 h-6" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="mobile-menu lg:hidden bg-gray-800/50 backdrop-blur-md">
+            <div class="max-w-screen-xl mx-auto px-6 py-4 space-y-4">
+                <a href="index.html" class="block py-3 text-white hover:text-blue-400 transition-colors border-b border-gray-600">Home</a>
+                <a href="about.html" class="block py-3 text-white hover:text-blue-400 transition-colors border-b border-gray-600">About Us</a>
+                <a href="products.html" class="block py-3 text-white hover:text-blue-400 transition-colors border-b border-gray-600">Products</a>
+                <a href="services.html" class="block py-3 text-white hover:text-blue-400 transition-colors border-b border-gray-600">Services</a>
+                <a href="contact.html" class="block py-3 text-white hover:text-blue-400 transition-colors">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Us Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Floating Particles -->
+        <div id="particles-container" class="particles-container"></div>
+        
+        <!-- Background with medical image and overlay -->
+        <div class="absolute inset-0">
+            <div class="absolute inset-0 bg-cover bg-center bg-no-repeat parallax-bg" 
+                 style="background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')"></div>
+            <div class="absolute inset-0 bg-blue-900/80"></div>
+        </div>
+        
+        <div class="relative max-w-screen-xl mx-auto px-6 text-center text-white py-32">
+            <h1 class="text-5xl md:text-7xl lg:text-8xl mb-8 font-bold animate-hero-title">
+                About Us
+            </h1>
+            
+            <p class="text-xl md:text-2xl mb-8 max-w-4xl mx-auto leading-relaxed animate-slide-in-up" style="animation-delay: 0.3s;">
+                We're committed to delivering exceptional medical equipment and supplies while building lasting partnerships with healthcare institutions across Nigeria.
+            </p>
+        </div>
+        
+        <!-- Animated decorative elements -->
+        <div class="absolute top-20 left-10 w-32 h-32 bg-blue-400/20 rounded-full blur-2xl animate-decorative-1"></div>
+        <div class="absolute bottom-20 right-10 w-24 h-24 bg-blue-300/30 rounded-full blur-xl animate-decorative-2"></div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl md:text-6xl font-bold text-gray-800 mb-12 animate-on-scroll">
+                    Our Story
+                </h2>
+                
+                <div class="space-y-8 text-lg text-gray-600 leading-relaxed">
+                    <p class="animate-on-scroll-left" style="animation-delay: 0.1s;">
+                        At <span class="font-bold text-blue-600">Stanley Medicals</span>, our journey began with a simple yet powerful mission — to bridge the gap between quality medical equipment manufacturers and healthcare institutions across Nigeria.
+                    </p>
+                    
+                    <p class="animate-on-scroll-right" style="animation-delay: 0.2s;">
+                        Founded by Stanley Ogbonna, what started as a modest supply operation has grown into a trusted medical equipment distributor known for reliability, quality products, and exceptional customer service. Over the years, we've equipped hundreds of hospitals, laboratories, schools, and research institutions with the tools they need to deliver outstanding healthcare services.
+                    </p>
+                    
+                    <p class="animate-on-scroll-left" style="animation-delay: 0.3s;">
+                        Every member of our team shares a common passion: to ensure that healthcare professionals have access to the highest quality medical equipment at competitive prices. We understand that the right equipment can make the difference between life and death, between accurate diagnosis and missed opportunities, between successful treatment outcomes and complications.
+                    </p>
+                    
+                    <p class="animate-on-scroll-right text-blue-600 font-semibold text-xl" style="animation-delay: 0.4s;">
+                        Our story continues to unfold with each successful delivery, each satisfied customer, and each life-saving piece of equipment we help bring to healthcare facilities across Nigeria.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section class="py-20 bg-gray-50 relative overflow-hidden">
+        <!-- Floating Particles -->
+        <div class="particles-container">
+            <div class="particle animate-particle" style="left: 10%; animation-duration: 8s; animation-delay: 0s;"></div>
+            <div class="particle animate-particle" style="left: 20%; animation-duration: 10s; animation-delay: 1s;"></div>
+            <div class="particle animate-particle" style="left: 30%; animation-duration: 12s; animation-delay: 2s;"></div>
+            <div class="particle animate-particle" style="left: 40%; animation-duration: 9s; animation-delay: 3s;"></div>
+            <div class="particle animate-particle" style="left: 50%; animation-duration: 11s; animation-delay: 4s;"></div>
+            <div class="particle animate-particle" style="left: 60%; animation-duration: 13s; animation-delay: 1.5s;"></div>
+            <div class="particle animate-particle" style="left: 70%; animation-duration: 8.5s; animation-delay: 2.5s;"></div>
+            <div class="particle animate-particle" style="left: 80%; animation-duration: 10.5s; animation-delay: 3.5s;"></div>
+            <div class="particle animate-particle" style="left: 90%; animation-duration: 12.5s; animation-delay: 0.5s;"></div>
+        </div>
+        
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-4xl md:text-6xl font-bold text-gray-800 mb-4">Our Mission & Vision</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                <div class="hover-lift bg-white rounded-3xl p-10 text-center shadow-xl border-0 animate-on-scroll-scale">
+                    <div class="w-24 h-24 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-8 shadow-lg hover-icon-rotate">
+                        <i data-lucide="target" class="w-12 h-12 text-white"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-6">Our Mission</h3>
+                    <p class="text-lg text-gray-600 leading-relaxed">
+                        To provide healthcare institutions, educational facilities, and research centers with access to high-quality medical equipment, laboratory instruments, and supplies at competitive prices, delivered with exceptional service and reliability.
+                    </p>
+                </div>
+                
+                <div class="hover-lift bg-white rounded-3xl p-10 text-center shadow-xl border-0 animate-on-scroll-scale" style="animation-delay: 0.2s;">
+                    <div class="w-24 h-24 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-8 shadow-lg hover-icon-rotate">
+                        <i data-lucide="eye" class="w-12 h-12 text-white"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-6">Our Vision</h3>
+                    <p class="text-lg text-gray-600 leading-relaxed">
+                        To become Nigeria's leading medical equipment supplier, known for excellence in product quality, customer service, and innovation in healthcare supply chain solutions. We aim to contribute to improved healthcare outcomes across the nation.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet the Team Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-4xl md:text-6xl font-bold text-gray-800 mb-6">Meet Our Expert Team</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Our dedicated professionals work tirelessly to ensure you receive the best medical equipment and service.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="team-card card-hover overflow-hidden bg-white rounded-3xl shadow-xl border-0 animate-on-scroll-scale">
+                    <div class="relative">
+                        <img src="STANLEY.jpeg" 
+                             alt="Stanley Ogbonna" 
+                             class="w-full h-80 object-cover">
+                        <div class="overlay absolute inset-0 bg-gradient-to-t from-blue-900/50 to-transparent"></div>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Stanley Ogbonna</h3>
+                        <p class="text-blue-600 font-semibold text-lg mb-3">Founder & CEO</p>
+                        <p class="text-gray-600 mb-2">Medical Equipment Specialist</p>
+                        <p class="text-gray-500 text-sm">6+ Years Experience</p>
+                    </div>
+                </div>
+                
+                <div class="team-card card-hover overflow-hidden bg-white rounded-3xl shadow-xl border-0 animate-on-scroll-scale" style="animation-delay: 0.2s;">
+                    <div class="relative">
+                        <img src="tobe.jpeg" 
+                             alt="Obi Tobenna" 
+                             class="w-full h-80 object-cover">
+                        <div class="overlay absolute inset-0 bg-gradient-to-t from-blue-900/50 to-transparent"></div>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Obi Tobenna</h3>
+                        <p class="text-blue-600 font-semibold text-lg mb-3">Operations Manager</p>
+                        <p class="text-gray-600 mb-2">DEVELOPER</p>
+                        <p class="text-gray-500 text-sm">4+ Years Experience</p>
+                    </div>
+                </div>
+                
+                <div class="team-card card-hover overflow-hidden bg-white rounded-3xl shadow-xl border-0 animate-on-scroll-scale" style="animation-delay: 0.4s;">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Chinedu Okafor" 
+                             class="w-full h-80 object-cover">
+                        <div class="overlay absolute inset-0 bg-gradient-to-t from-blue-900/50 to-transparent"></div>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Chinedu Okafor</h3>
+                        <p class="text-blue-600 font-semibold text-lg mb-3">Technical Sales Manager</p>
+                        <p class="text-gray-600 mb-2">Equipment Installation Expert</p>
+                        <p class="text-gray-500 text-sm">10+ Years Experience</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications & Awards Section -->
+    <section class="py-20 bg-gray-50 relative overflow-hidden">
+        <!-- Floating Particles -->
+        <div class="particles-container">
+            <div class="particle animate-particle" style="left: 15%; animation-duration: 9s; animation-delay: 1s;"></div>
+            <div class="particle animate-particle" style="left: 35%; animation-duration: 11s; animation-delay: 2s;"></div>
+            <div class="particle animate-particle" style="left: 55%; animation-duration: 8s; animation-delay: 3s;"></div>
+            <div class="particle animate-particle" style="left: 75%; animation-duration: 12s; animation-delay: 0s;"></div>
+        </div>
+        
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-4xl md:text-6xl font-bold text-gray-800 mb-6">Certifications & Recognition</h2>
+                <p class="text-xl text-gray-600 max-w-4xl mx-auto">
+                    We are committed to maintaining the highest standards in medical equipment supply and customer service.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="hover-lift bg-white rounded-3xl p-8 text-center shadow-xl border-0 animate-on-scroll-scale">
+                    <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg animate-rotate-slow">
+                        <i data-lucide="award" class="w-10 h-10 text-yellow-500"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-4">ISO Quality Certification</h4>
+                    <p class="text-gray-600 leading-relaxed">Certified for quality management systems in medical equipment distribution.</p>
+                </div>
+                
+                <div class="hover-lift bg-white rounded-3xl p-8 text-center shadow-xl border-0 animate-on-scroll-scale" style="animation-delay: 0.1s;">
+                    <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg animate-rotate-slow" style="animation-delay: 5s;">
+                        <i data-lucide="trophy" class="w-10 h-10 text-blue-500"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-4">Best Medical Supplier Award</h4>
+                    <p class="text-gray-600 leading-relaxed">Recognized in 2023 by the Nigerian Healthcare Equipment Association for excellence.</p>
+                </div>
+                
+                <div class="hover-lift bg-white rounded-3xl p-8 text-center shadow-xl border-0 animate-on-scroll-scale" style="animation-delay: 0.2s;">
+                    <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg animate-rotate-slow" style="animation-delay: 10s;">
+                        <i data-lucide="badge-check" class="w-10 h-10 text-green-500"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-4">Authorized Distributor Status</h4>
+                    <p class="text-gray-600 leading-relaxed">Official distributor for leading international medical equipment manufacturers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Slider Section -->
+    <section class="py-20 bg-blue-600 text-white relative overflow-hidden">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6">What Our Clients Say</h2>
+                <p class="text-xl opacity-90">Here's how we've helped institutions upgrade their medical facilities.</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto relative">
+                <div id="testimonial-container" class="relative min-h-[300px] overflow-hidden">
+                    <div class="testimonial-item active bg-white/10 backdrop-blur-md border-0 rounded-3xl p-10 text-center">
+                        <i data-lucide="quote" class="w-16 h-16 text-blue-300 mx-auto opacity-50 mb-8"></i>
+                        <p class="text-2xl leading-relaxed italic mb-8">
+                            "Stanley Medicals supplied all our laboratory equipment for our new medical center. Their expertise in equipment selection and professional installation service made the process seamless."
+                        </p>
+                        <p class="text-xl font-semibold text-blue-200">
+                            – Dr. Adaora Nkem, University of Lagos Medical School
+                        </p>
+                    </div>
+                    
+                    <div class="testimonial-item bg-white/10 backdrop-blur-md border-0 rounded-3xl p-10 text-center">
+                        <i data-lucide="quote" class="w-16 h-16 text-blue-300 mx-auto opacity-50 mb-8"></i>
+                        <p class="text-2xl leading-relaxed italic mb-8">
+                            "We've been sourcing medical equipment from Stanley Medicals for over 3 years. Their competitive pricing and reliable delivery schedule keeps our hospital running smoothly."
+                        </p>
+                        <p class="text-xl font-semibold text-blue-200">
+                            – Mr. Chidi Okafor, Lagos State General Hospital
+                        </p>
+                    </div>
+                    
+                    <div class="testimonial-item bg-white/10 backdrop-blur-md border-0 rounded-3xl p-10 text-center">
+                        <i data-lucide="quote" class="w-16 h-16 text-blue-300 mx-auto opacity-50 mb-8"></i>
+                        <p class="text-2xl leading-relaxed italic mb-8">
+                            "Outstanding customer service and high-quality reagents for our research lab. Stanley Medicals understands our research requirements and always delivers on time."
+                        </p>
+                        <p class="text-xl font-semibold text-blue-200">
+                            – Prof. Emeka Okonkwo, National Institute for Medical Research
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Navigation Arrows -->
+                <button id="prev-testimonial" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition-all duration-300">
+                    <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                </button>
+                
+                <button id="next-testimonial" class="absolute right-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition-all duration-300">
+                    <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                </button>
+                
+                <!-- Pagination Dots -->
+                <div class="flex justify-center mt-8 space-x-3">
+                    <button class="testimonial-dot w-4 h-4 rounded-full bg-white scale-125 transition-all duration-300" data-index="0"></button>
+                    <button class="testimonial-dot w-4 h-4 rounded-full bg-white/50 hover:bg-white/70 transition-all duration-300" data-index="1"></button>
+                    <button class="testimonial-dot w-4 h-4 rounded-full bg-white/50 hover:bg-white/70 transition-all duration-300" data-index="2"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative bg-cover bg-center bg-no-repeat text-white py-16" 
+            style="background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-10 mb-12">
+                <div class="animate-on-scroll">
+                    <h3 class="text-lg font-semibold mb-6 border-b border-white pb-3">OGBONNA MEDICALS</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-white/80 hover:text-blue-300 transition-all duration-300 hover:translate-x-1">Home</a></li>
+                        <li><a href="services.html" class="text-white/80 hover:text-blue-300 transition-all duration-300 hover:translate-x-1">Our Services</a></li>
+                        <li><a href="products.html" class="text-white/80 hover:text-blue-300 transition-all duration-300 hover:translate-x-1">Products</a></li>
+                        <li><a href="contact.html" class="text-white/80 hover:text-blue-300 transition-all duration-300 hover:translate-x-1">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="animate-on-scroll" style="animation-delay: 0.1s;">
+                    <h3 class="text-lg font-semibold mb-6 border-b border-white pb-3">CONTACT INFO</h3>
+                    <ul class="space-y-3">
+                        <li><span class="text-white/80">📞 0913 4 81 8080</span></li>
+                        <li><span class="text-white/80">📞 0907 069 3312</span></li>
+                        <li><span class="text-white/80">✉️ ogbostan5@gmail.com</span></li>
+                        <li><span class="text-white/80">📍 Lagos, Onitsha & Nationwide</span></li>
+                    </ul>
+                </div>
+                
+                <div class="animate-on-scroll" style="animation-delay: 0.2s;">
+                    <h3 class="text-lg font-semibold mb-6 border-b border-white pb-3">BUSINESS HOURS</h3>
+                    <ul class="space-y-3">
+                        <li><span class="text-white/80">Mon - Fri: 8:00 AM - 6:00 PM</span></li>
+                        <li><span class="text-white/80">Saturday: 9:00 AM - 4:00 PM</span></li>
+                        <li><span class="text-white/80">Sunday: Closed</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/30">
+                <p class="text-white/80 mb-4 md:mb-0">
+                    &copy; 2025 Stanley Medicals. All rights reserved.
+                </p>
+                <button id="back-to-top" class="text-white/80 hover:text-blue-300 hover:scale-105 transition-all cursor-pointer bg-transparent border-none">
+                    Back To Top
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Chat Button -->
+    <a href="https://wa.me/2349134818080" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       class="fixed bottom-6 right-6 z-50 w-16 h-16 bg-green-500 text-white rounded-full shadow-2xl hover:bg-green-600 transition-all duration-300 flex items-center justify-center hover-scale animate-scale-in"
+       style="animation-delay: 1.5s;">
+        <i data-lucide="message-circle" class="w-8 h-8"></i>
+    </a>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        
+        let isMenuOpen = false;
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            mobileMenu.classList.toggle('active');
+            
+            if (isMenuOpen) {
+                menuIcon.setAttribute('data-lucide', 'x');
+            } else {
+                menuIcon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        });
+        
+        // Testimonial slider
+        let currentTestimonial = 0;
+        const testimonials = document.querySelectorAll('.testimonial-item');
+        const dots = document.querySelectorAll('.testimonial-dot');
+        const prevBtn = document.getElementById('prev-testimonial');
+        const nextBtn = document.getElementById('next-testimonial');
+        
+        function showTestimonial(index) {
+            testimonials.forEach((item, i) => {
+                item.classList.toggle('active', i === index);
+            });
+            
+            dots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.add('bg-white', 'scale-125');
+                    dot.classList.remove('bg-white/50');
+                } else {
+                    dot.classList.remove('bg-white', 'scale-125');
+                    dot.classList.add('bg-white/50');
+                }
+            });
+        }
+        
+        // Auto-rotate testimonials
+        setInterval(() => {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            showTestimonial(currentTestimonial);
+        }, 5000);
+        
+        // Manual testimonial control
+        prevBtn.addEventListener('click', () => {
+            currentTestimonial = currentTestimonial === 0 ? testimonials.length - 1 : currentTestimonial - 1;
+            showTestimonial(currentTestimonial);
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            showTestimonial(currentTestimonial);
+        });
+        
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentTestimonial = index;
+                showTestimonial(currentTestimonial);
+            });
+        });
+        
+        // Floating particles
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle animate-particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 5 + 8) + 's';
+            particle.style.animationDelay = Math.random() * 2 + 's';
+            
+            document.getElementById('particles-container').appendChild(particle);
+            
+            setTimeout(() => {
+                if (particle.parentNode) {
+                    particle.remove();
+                }
+            }, 15000);
+        }
+        
+        // Create particles periodically
+        setInterval(createParticle, 800);
+        
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all elements with animate-on-scroll classes
+        document.querySelectorAll('.animate-on-scroll, .animate-on-scroll-left, .animate-on-scroll-right, .animate-on-scroll-scale').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Back to top functionality
+        document.getElementById('back-to-top').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Parallax effect for hero background
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxBg = document.querySelector('.parallax-bg');
+            if (parallaxBg) {
+                parallaxBg.style.setProperty('--scroll-y', (scrolled * 0.3) + 'px');
+            }
+        });
+        
+        // Add loading animation
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease-in-out';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+        
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

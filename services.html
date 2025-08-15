@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Stanley Medicals</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideInFromTop {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideInFromLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes slideInFromRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        .animate-slide-top {
+            animation: slideInFromTop 0.8s ease-out forwards;
+        }
+        
+        .animate-slide-left {
+            animation: slideInFromLeft 0.6s ease-out forwards;
+        }
+        
+        .animate-slide-right {
+            animation: slideInFromRight 0.6s ease-out forwards;
+        }
+        
+        .animate-delay-1 { animation-delay: 0.1s; }
+        .animate-delay-2 { animation-delay: 0.2s; }
+        .animate-delay-3 { animation-delay: 0.3s; }
+        .animate-delay-4 { animation-delay: 0.4s; }
+        .animate-delay-5 { animation-delay: 0.5s; }
+        .animate-delay-6 { animation-delay: 0.6s; }
+        
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.02);
+            transition: all 0.3s ease;
+        }
+        
+        .button-hover:hover {
+            transform: scale(1.05);
+            transition: all 0.2s ease;
+        }
+        
+        .text-hover:hover {
+            transform: translateY(-2px);
+            transition: all 0.2s ease;
+        }
+        
+        /* Initially hidden elements */
+        .fade-in-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .fade-in-on-scroll.visible {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        /* Mobile menu styles */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .mobile-menu.show {
+            max-height: 400px;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 to-white">
+
+     <!-- Header -->
+    <header class="sticky top-0 z-50 bg-zinc-600/95 backdrop-blur-md shadow-lg border-b border-blue-200 animate-slide-in-up">
+        <div class="max-w-screen-xl mx-auto px-6 lg:px-12 py-5 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="index.html" class="text-white no-underline text-2xl font-bold hover-scale">
+                STANLEY MEDICALS
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-8">
+                <a href="index.html" class="text-blue-500 no-underline py-2 px-4 rounded-md transition-all duration-300 hover:bg-white hover:text-blue-600 hover-scale">Home</a>
+                <a href="about.html" class="text-blue-500 no-underline py-2 px-4 rounded-md transition-all duration-300 hover:bg-white hover:text-blue-600 hover-scale">About Us</a>
+                <a href="products.html" class="text-blue-500 no-underline py-2 px-4 rounded-md transition-all duration-300 hover:bg-white hover:text-blue-600 hover-scale">Products</a>
+                <a href="services.html" class="text-blue-500 no-underline py-2 px-4 rounded-md transition-all duration-300 hover:bg-white hover:text-blue-600 hover-scale">Services</a>
+                <a href="contact.html" class="text-blue-500 no-underline py-2 px-4 rounded-md transition-all duration-300 hover:bg-white hover:text-blue-600 hover-scale">Contact</a>
+                
+                <!-- Social Icons -->
+                <div class="flex items-center gap-3">
+                    <a href="#" class="text-blue-500 hover:text-white transition-colors hover-scale">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="text-blue-500 hover:text-white transition-colors hover-scale">
+                        <i data-lucide="twitter" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="text-blue-500 hover:text-white transition-colors hover-scale">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 cursor-pointer text-blue-500 text-2xl hover-scale">
+                <i class="fas fa-bars w-6 h-6" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="mobile-menu lg:hidden bg-gray-800/50 backdrop-blur-md">
+            <div class="max-w-screen-xl mx-auto px-6 py-4 space-y-4">
+                <a href="index.html" class="block py-3 text-white hover:text-blue-400 transition-colors border-b border-gray-600">Home</a>
+                <a href="about.html" class="block py-3 text-white hover:text-blue-400 transition-colors border-b border-gray-600">About Us</a>
+                <a href="products.html" class="block py-3 text-white hover:text-blue-400 transition-colors border-b border-gray-600">Products</a>
+                <a href="services.html" class="block py-3 text-white hover:text-blue-400 transition-colors border-b border-gray-600">Services</a>
+                <a href="contact.html" class="block py-3 text-white hover:text-blue-400 transition-colors">Contact</a>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-20 animate-fade-in">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-6xl mb-6 animate-slide-top animate-delay-3">Our Services</h1>
+            <p class="text-xl md:text-2xl max-w-3xl mx-auto animate-slide-top animate-delay-5">
+                Your Trusted Source for Quality Medical, Laboratory Equipment & Chemicals
+            </p>
+        </div>
+    </section>
+
+    <!-- What We Supply -->
+    <section class="py-20 px-4">
+        <div class="container mx-auto">
+            <div class="text-center mb-16 fade-in-on-scroll">
+                <h2 class="text-3xl md:text-4xl mb-4 text-gray-800">What We Supply</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Cards -->
+                <div class="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition-shadow duration-300 card-hover fade-in-on-scroll">
+                    <div class="text-blue-600 mb-4">
+                        <i class="fas fa-stethoscope text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl mb-3 text-gray-800">Medical Equipment</h3>
+                    <p class="text-gray-600">High-quality medical devices and instruments for healthcare professionals</p>
+                    <div class="mt-4 flex items-center text-blue-600">
+                        <i class="fas fa-check-circle w-5 h-5 mr-2"></i>
+                        <span>Available Now</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition-shadow duration-300 card-hover fade-in-on-scroll">
+                    <div class="text-blue-600 mb-4">
+                        <i class="fas fa-microscope text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl mb-3 text-gray-800">Laboratory Equipment</h3>
+                    <p class="text-gray-600">Precision laboratory instruments and testing equipment</p>
+                    <div class="mt-4 flex items-center text-blue-600">
+                        <i class="fas fa-check-circle w-5 h-5 mr-2"></i>
+                        <span>Available Now</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition-shadow duration-300 card-hover fade-in-on-scroll">
+                    <div class="text-blue-600 mb-4">
+                        <i class="fas fa-flask text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl mb-3 text-gray-800">Chemicals & Reagents</h3>
+                    <p class="text-gray-600">Laboratory-grade chemicals and reagents for accurate testing</p>
+                    <div class="mt-4 flex items-center text-blue-600">
+                        <i class="fas fa-check-circle w-5 h-5 mr-2"></i>
+                        <span>Available Now</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition-shadow duration-300 card-hover fade-in-on-scroll">
+                    <div class="text-blue-600 mb-4">
+                        <i class="fas fa-graduation-cap text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl mb-3 text-gray-800">School Science Lab Tools</h3>
+                    <p class="text-gray-600">Educational laboratory equipment for schools and institutions</p>
+                    <div class="mt-4 flex items-center text-blue-600">
+                        <i class="fas fa-check-circle w-5 h-5 mr-2"></i>
+                        <span>Available Now</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition-shadow duration-300 card-hover fade-in-on-scroll">
+                    <div class="text-blue-600 mb-4">
+                        <i class="fas fa-heartbeat text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl mb-3 text-gray-800">Hospital & Clinic Instruments</h3>
+                    <p class="text-gray-600">Comprehensive medical instruments for healthcare facilities</p>
+                    <div class="mt-4 flex items-center text-blue-600">
+                        <i class="fas fa-check-circle w-5 h-5 mr-2"></i>
+                        <span>Available Now</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition-shadow duration-300 card-hover fade-in-on-scroll">
+                    <div class="text-blue-600 mb-4">
+                        <i class="fas fa-shield-alt text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl mb-3 text-gray-800">Diagnostic & Testing Kits</h3>
+                    <p class="text-gray-600">Advanced diagnostic tools and testing kits for accurate results</p>
+                    <div class="mt-4 flex items-center text-blue-600">
+                        <i class="fas fa-check-circle w-5 h-5 mr-2"></i>
+                        <span>Available Now</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who We Serve -->
+    <section class="bg-gray-100 py-20 px-4">
+        <div class="container mx-auto">
+            <div class="text-center mb-16 fade-in-on-scroll">
+                <h2 class="text-3xl md:text-4xl mb-4 text-gray-800">Who We Serve</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300 hover:scale-105 fade-in-on-scroll">
+                    <div class="flex items-center mb-4">
+                        <div class="text-blue-600 mr-3">
+                            <i class="fas fa-graduation-cap text-xl"></i>
+                        </div>
+                        <h3 class="text-lg text-gray-800">Schools (Secondary & Tertiary)</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">Educational institutions requiring laboratory equipment</p>
+                </div>
+
+                <div class="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300 hover:scale-105 fade-in-on-scroll">
+                    <div class="flex items-center mb-4">
+                        <div class="text-blue-600 mr-3">
+                            <i class="fas fa-building text-xl"></i>
+                        </div>
+                        <h3 class="text-lg text-gray-800">Hospitals (Private & Public)</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">Healthcare facilities needing medical equipment</p>
+                </div>
+
+                <div class="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300 hover:scale-105 fade-in-on-scroll">
+                    <div class="flex items-center mb-4">
+                        <div class="text-blue-600 mr-3">
+                            <i class="fas fa-microscope text-xl"></i>
+                        </div>
+                        <h3 class="text-lg text-gray-800">Medical Laboratories</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">Diagnostic labs requiring precision instruments</p>
+                </div>
+
+                <div class="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300 hover:scale-105 fade-in-on-scroll">
+                    <div class="flex items-center mb-4">
+                        <div class="text-blue-600 mr-3">
+                            <i class="fas fa-users text-xl"></i>
+                        </div>
+                        <h3 class="text-lg text-gray-800">Research Institutions</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">Research facilities needing specialized equipment</p>
+                </div>
+
+                <div class="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300 hover:scale-105 fade-in-on-scroll">
+                    <div class="flex items-center mb-4">
+                        <div class="text-blue-600 mr-3">
+                            <i class="fas fa-heartbeat text-xl"></i>
+                        </div>
+                        <h3 class="text-lg text-gray-800">Health Centers & Clinics</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">Primary healthcare providers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-20 px-4">
+        <div class="container mx-auto">
+            <div class="text-center mb-16 fade-in-on-scroll">
+                <h2 class="text-3xl md:text-4xl mb-4 text-gray-800">Why Choose Us?</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="flex items-start space-x-4 p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 hover:translate-x-2 fade-in-on-scroll">
+                    <div class="text-blue-600 mt-1">
+                        <i class="fas fa-shield-alt text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg mb-2 text-gray-800">High-Quality, Durable Products</h3>
+                        <p class="text-gray-600">We ensure all equipment meets international standards</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-4 p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 hover:translate-x-2 fade-in-on-scroll">
+                    <div class="text-blue-600 mt-1">
+                        <i class="fas fa-dollar-sign text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg mb-2 text-gray-800">Affordable & Competitive Prices</h3>
+                        <p class="text-gray-600">Best value for money without compromising quality</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-4 p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 hover:translate-x-2 fade-in-on-scroll">
+                    <div class="text-blue-600 mt-1">
+                        <i class="fas fa-truck text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg mb-2 text-gray-800">Fast Delivery (Lagos, Onitsha & Nationwide)</h3>
+                        <p class="text-gray-600">Quick and reliable delivery across Nigeria</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-4 p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 hover:translate-x-2 fade-in-on-scroll">
+                    <div class="text-blue-600 mt-1">
+                        <i class="fas fa-users text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg mb-2 text-gray-800">Friendly, Professional Support</h3>
+                        <p class="text-gray-600">Expert guidance and ongoing customer support</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-16 px-4">
+        <div class="container mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl mb-6 fade-in-on-scroll">Ready to Equip Your Facility?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto fade-in-on-scroll">
+                Equipping your lab, hospital, or school – the smart way! Reach out today and let's get you started.
+            </p>
+            <a href="contact.html" class="inline-block bg-white text-blue-600 px-8 py-4 rounded-lg hover:bg-blue-50 transition-colors duration-300 button-hover fade-in-on-scroll">
+                Contact Us Today
+            </a>
+        </div>
+    </section>
+<!-- Footer -->
+   <!-- Footer -->
+    <footer class="relative bg-cover bg-center bg-no-repeat text-white py-16" 
+            style="background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-10 mb-12">
+                <div class="animate-on-scroll">
+                    <h3 class="text-lg font-semibold mb-6 border-b border-white pb-3">OGBONNA MEDICALS</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-white/80 hover:text-blue-300 transition-all duration-300 hover:translate-x-1">Home</a></li>
+                        <li><a href="services.html" class="text-white/80 hover:text-blue-300 transition-all duration-300 hover:translate-x-1">Our Services</a></li>
+                        <li><a href="products.html" class="text-white/80 hover:text-blue-300 transition-all duration-300 hover:translate-x-1">Products</a></li>
+                        <li><a href="contact.html" class="text-white/80 hover:text-blue-300 transition-all duration-300 hover:translate-x-1">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="animate-on-scroll" style="animation-delay: 0.1s;">
+                    <h3 class="text-lg font-semibold mb-6 border-b border-white pb-3">CONTACT INFO</h3>
+                    <ul class="space-y-3">
+                        <li><span class="text-white/80">📞 0913 4 81 8080</span></li>
+                        <li><span class="text-white/80">📞 0907 069 3312</span></li>
+                        <li><span class="text-white/80">✉️ ogbostan5@gmail.com</span></li>
+                        <li><span class="text-white/80">📍 Lagos, Onitsha & Nationwide</span></li>
+                    </ul>
+                </div>
+                
+                <div class="animate-on-scroll" style="animation-delay: 0.2s;">
+                    <h3 class="text-lg font-semibold mb-6 border-b border-white pb-3">NEWSLETTER</h3>
+                    <div class="space-y-4">
+                        <div class="flex gap-2 flex-col sm:flex-row">
+                            <input type="email" 
+                                   placeholder="Enter your email" 
+                                   class="flex-1 px-4 py-3 bg-white/10 border border-white/20 text-white placeholder-white/60 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                            <button class="bg-blue-600 hover:bg-blue-700 px-6 py-3 text-white rounded-lg shadow-lg border-none cursor-pointer whitespace-nowrap">
+                                Subscribe
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/30">
+                <p class="text-white/80 mb-4 md:mb-0 text-center md:text-left">
+                    &copy; 2025 Stanley Medicals. All rights reserved.
+                </p>
+                <button id="footer-back-to-top" onclick="scrollToTop()" class="text-white/80 hover:text-blue-300 hover:scale-105 transition-all cursor-pointer bg-transparent border-none text-sm md:text-base">
+                    <i class="fas fa-arrow-up mr-2"></i>Back To Top
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            
+            if (mobileMenu.classList.contains('show')) {
+                mobileMenu.classList.remove('show');
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            } else {
+                mobileMenu.classList.add('show');
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-times');
+            }
+        }
+
+        // Scroll to top function
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Scroll Animation
+        function handleScrollAnimation() {
+            const elements = document.querySelectorAll('.fade-in-on-scroll');
+            const windowHeight = window.innerHeight;
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // Initialize scroll animation
+        window.addEventListener('scroll', handleScrollAnimation);
+        document.addEventListener('DOMContentLoaded', handleScrollAnimation);
+
+        // Smooth scrolling for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Close mobile menu when clicking on nav links
+        const mobileNavLinks = document.querySelectorAll('#mobile-menu a');
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                const mobileMenu = document.getElementById('mobile-menu');
+                const menuIcon = document.getElementById('menu-icon');
+                
+                mobileMenu.classList.remove('show');
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products - Ogbonna Medicals</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4169E1',
+                        secondary: '#54b0ee',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'pulse-slow': 'pulse 2s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .product-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 0.5s ease-out;
+        }
+        
+        @keyframes slideInLeft {
+            0% { transform: translateX(-100%); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+        
+        .scale-in {
+            animation: scaleIn 0.3s ease-out;
+        }
+        
+        @keyframes scaleIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .heart-filled {
+            color: #ef4444;
+            fill: #ef4444;
+        }
+        
+        .search-icon {
+            pointer-events: none;
+        }
+        
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out;
+        }
+        
+        .mobile-menu.active {
+            max-height: 300px;
+        }
+        
+        .category-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .category-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .category-btn.active {
+            background: linear-gradient(135deg, #4169E1, #667eea);
+            transform: scale(1.05);
+        }
+        
+        .image-hover {
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover .image-hover {
+            transform: scale(1.1);
+        }
+        
+        .back-to-top {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .wishlist-btn {
+            transition: all 0.2s ease;
+        }
+        
+        .wishlist-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .loading {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 to-cyan-50">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-zinc-600/95 backdrop-blur-md shadow-lg border-b border-blue-200 animate-slide-in-up">
+        <div class="max-w-screen-xl mx-auto px-6 lg:px-12 py-5 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="index.html" class="text-white no-underline text-2xl font-bold hover-scale">
+                STANLEY MEDICALS
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-8">
+                <a href="index.html" class="text-blue-500 no-underline py-2 px-4 rounded-md transition-all duration-300 hover:bg-white hover:text-blue-600 hover-scale">Home</a>
+                <a href="about.html" class="text-blue-500 no-underline py-2 px-4 rounded-md transition-all duration-300 hover:bg-white hover:text-blue-600 hover-scale">About Us</a>
+                <a href="products.html" class="text-blue-500 no-underline py-2 px-4 rounded-md transition-all duration-300 hover:bg-white hover:text-blue-600 hover-scale">Products</a>
+                <a href="services.html" class="text-blue-500 no-underline py-2 px-4 rounded-md transition-all duration-300 hover:bg-white hover:text-blue-600 hover-scale">Services</a>
+                <a href="contact.html" class="text-blue-500 no-underline py-2 px-4 rounded-md transition-all duration-300 hover:bg-white hover:text-blue-600 hover-scale">Contact</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="lg:hidden p-2 cursor-pointer text-blue-500 text-2xl hover-scale">
+                <i class="fas fa-bars w-6 h-6" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="mobile-menu lg:hidden bg-gray-800/50 backdrop-blur-md">
+            <div class="max-w-screen-xl mx-auto px-6 py-4 space-y-4">
+                <a href="index.html" class="block py-3 text-white hover:text-blue-400 transition-colors border-b border-gray-600">Home</a>
+                <a href="about.html" class="block py-3 text-white hover:text-blue-400 transition-colors border-b border-gray-600">About Us</a>
+                <a href="products.html" class="block py-3 text-white hover:text-blue-400 transition-colors border-b border-gray-600">Products</a>
+                <a href="services.html" class="block py-3 text-white hover:text-blue-400 transition-colors border-b border-gray-600">Services</a>
+                <a href="contact.html" class="block py-3 text-white hover:text-blue-400 transition-colors">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-r from-blue-600 to-cyan-500 text-white py-20 px-4 overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 animate-fade-in">
+                All Products
+            </h1>
+            <p class="text-xl md:text-2xl opacity-90 animate-slide-up">
+                Explore our carefully curated medical and laboratory products
+            </p>
+        </div>
+        
+        <!-- Animated background elements -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute w-20 h-20 bg-white/10 rounded-full floating-element" style="left: 20%; top: 30%;"></div>
+            <div class="absolute w-16 h-16 bg-white/10 rounded-full floating-element" style="left: 35%; top: 40%; animation-delay: 1s;"></div>
+            <div class="absolute w-24 h-24 bg-white/10 rounded-full floating-element" style="left: 50%; top: 50%; animation-delay: 2s;"></div>
+            <div class="absolute w-18 h-18 bg-white/10 rounded-full floating-element" style="left: 65%; top: 60%; animation-delay: 3s;"></div>
+            <div class="absolute w-20 h-20 bg-white/10 rounded-full floating-element" style="left: 80%; top: 70%; animation-delay: 4s;"></div>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <p class="text-gray-600 text-sm">Home &gt; Products</p>
+    </div>
+
+    <!-- Search and Sort -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 animate-slide-up">
+        <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+            <div class="relative flex-1 max-w-md">
+                <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 search-icon"></i>
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Search products..."
+                    class="w-full pl-10 pr-4 py-3 rounded-full border-2 border-gray-200 focus:border-blue-500 focus:outline-none transition-colors"
+                />
+            </div>
+            
+            <select id="sort-select" class="w-full md:w-48 px-4 py-3 rounded-full border-2 border-gray-200 focus:border-blue-500 focus:outline-none transition-colors">
+                <option value="">Sort By</option>
+                <option value="popular">Most Popular</option>
+                <option value="latest">Latest</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+            </select>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 animate-slide-up">
+        <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">Product Categories</h2>
+        <div class="flex flex-wrap justify-center gap-3" id="category-buttons">
+            <button class="category-btn active px-6 py-3 rounded-full transition-all duration-300 shadow-lg text-white" data-category="All Products">
+                All Products
+            </button>
+            <button class="category-btn px-6 py-3 rounded-full transition-all duration-300 bg-white text-gray-700 hover:bg-blue-50 border border-gray-200 shadow-md" data-category="Medical Equipment">
+                Medical Equipment
+            </button>
+            <button class="category-btn px-6 py-3 rounded-full transition-all duration-300 bg-white text-gray-700 hover:bg-blue-50 border border-gray-200 shadow-md" data-category="Reagents">
+                Reagents
+            </button>
+            <button class="category-btn px-6 py-3 rounded-full transition-all duration-300 bg-white text-gray-700 hover:bg-blue-50 border border-gray-200 shadow-md" data-category="Chemicals">
+                Chemicals
+            </button>
+            <button class="category-btn px-6 py-3 rounded-full transition-all duration-300 bg-white text-gray-700 hover:bg-blue-50 border border-gray-200 shadow-md" data-category="Personal Care">
+                Personal Care
+            </button>
+            <button class="category-btn px-6 py-3 rounded-full transition-all duration-300 bg-white text-gray-700 hover:bg-blue-50 border border-gray-200 shadow-md" data-category="Diagnostics">
+                Diagnostics
+            </button>
+            <button class="category-btn px-6 py-3 rounded-full transition-all duration-300 bg-white text-gray-700 hover:bg-blue-50 border border-gray-200 shadow-md" data-category="Accessories">
+                Accessories
+            </button>
+        </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Products will be inserted here by JavaScript -->
+        </div>
+        
+        <div id="no-products" class="text-center py-12 hidden">
+            <div class="text-gray-500 text-lg">No products found matching your criteria.</div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="bg-gradient-to-r from-cyan-100 to-blue-100 py-16 mx-4 rounded-2xl mb-16 animate-slide-up">
+        <div class="max-w-4xl mx-auto text-center px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">
+                Subscribe for Updates
+            </h2>
+            <p class="text-lg text-gray-700 mb-8">
+                Get the latest health tips and product news delivered to your inbox.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
+                <input
+                    type="email"
+                    placeholder="Enter your email"
+                    class="flex-1 px-4 py-3 rounded-full border-2 border-blue-200 focus:border-blue-500 focus:outline-none transition-colors"
+                />
+                <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full transition-colors hover:scale-105">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative bg-cover bg-center bg-no-repeat text-white py-16" 
+            style="background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-10 mb-12">
+                <div class="animate-on-scroll">
+                    <h3 class="text-lg font-semibold mb-6 border-b border-white pb-3">OGBONNA MEDICALS</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-white/80 hover:text-blue-300 transition-all duration-300 hover:translate-x-1">Home</a></li>
+                        <li><a href="services.html" class="text-white/80 hover:text-blue-300 transition-all duration-300 hover:translate-x-1">Our Services</a></li>
+                        <li><a href="products.html" class="text-white/80 hover:text-blue-300 transition-all duration-300 hover:translate-x-1">Products</a></li>
+                        <li><a href="contact.html" class="text-white/80 hover:text-blue-300 transition-all duration-300 hover:translate-x-1">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="animate-on-scroll" style="animation-delay: 0.1s;">
+                    <h3 class="text-lg font-semibold mb-6 border-b border-white pb-3">CONTACT INFO</h3>
+                    <ul class="space-y-3">
+                        <li><span class="text-white/80">📞 0913 4 81 8080</span></li>
+                        <li><span class="text-white/80">📞 0907 069 3312</span></li>
+                        <li><span class="text-white/80">✉️ ogbostan5@gmail.com</span></li>
+                        <li><span class="text-white/80">📍 Lagos, Onitsha & Nationwide</span></li>
+                    </ul>
+                </div>
+                
+                <div class="animate-on-scroll" style="animation-delay: 0.2s;">
+                    <h3 class="text-lg font-semibold mb-6 border-b border-white pb-3">NEWSLETTER</h3>
+                    <div class="space-y-4">
+                        <div class="flex gap-2">
+                            <input type="email" 
+                                   placeholder="Enter your email" 
+                                   class="flex-1 px-4 py-3 bg-white/10 border border-white/20 text-white placeholder-white/60 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                            <button class="bg-blue-600 hover:bg-blue-700 px-6 py-3 text-white rounded-lg shadow-lg border-none cursor-pointer">
+                                Subscribe
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/30">
+                <p class="text-white/80 mb-4 md:mb-0">
+                    &copy; 2025 Stanley Medicals. All rights reserved.
+                </p>
+                <button id="footer-back-to-top" class="text-white/80 hover:text-blue-300 hover:scale-105 transition-all cursor-pointer bg-transparent border-none">
+                    Back To Top
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Chat Button -->
+    <a href="https://wa.me/2348012345678" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       class="fixed bottom-6 right-6 z-50 w-16 h-16 bg-green-500 text-white rounded-full shadow-2xl hover:bg-green-600 transition-all duration-300 flex items-center justify-center hover:scale-110 animate-scale-in"
+       style="animation-delay: 1.5s;">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top fixed bottom-6 left-6 bg-gray-800 text-white p-3 rounded-full shadow-lg hover:bg-gray-700 transition-all z-50">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Product data
+        const products = [
+            // Medical Equipment
+            {
+                id: 1,
+                name: "Digital BP Machine",
+                price: 89.99,
+                originalPrice: 109.99,
+                rating: 4.8,
+                reviews: 150,
+                image: "md-shamin-XJJ5oAZmnlI-unsplash.jpg",
+                category: "Medical Equipment",
+                isNew: true,
+                inStock: true
+            },
+            {
+                id: 2,
+                name: "Hospital Bed",
+                price: 1299.99,
+                originalPrice: 1499.99,
+                rating: 4.6,
+                reviews: 85,
+                image: "ante-samarzija-vdbiYgw2Q8A-unsplash.jpg",
+                category: "Medical Equipment",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 3,
+                name: "Ultrasound Machine",
+                price: 4999.99,
+                originalPrice: 5999.99,
+                rating: 4.9,
+                reviews: 45,
+                image: "elen-sher-oY30DsKnP38-unsplash.jpg",
+                category: "Medical Equipment",
+                isNew: true,
+                inStock: true
+            },
+            {
+                id: 4,
+                name: "Adjustable Surgical Bed",
+                price: 1899.99,
+                originalPrice: 2199.99,
+                rating: 4.7,
+                reviews: 62,
+                image: "national-cancer-institute-w7Pby5bDKW4-unsplash.jpg",
+                category: "Medical Equipment",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 5,
+                name: "Digital Stethoscope",
+                price: 199.99,
+                originalPrice: 249.99,
+                rating: 4.5,
+                reviews: 98,
+                image: "roo-bhta-JEeUS2RNlew-unsplash.jpg",
+                category: "Medical Equipment",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 6,
+                name: "ECG Machine",
+                price: 2499.99,
+                originalPrice: 2899.99,
+                rating: 4.8,
+                reviews: 73,
+                image: "maxim-tolchinskiy-HoneMAhhCXI-unsplash.jpg",
+                category: "Medical Equipment",
+                isNew: true,
+                inStock: true
+            },
+            {
+                id: 7,
+                name: "Medical Autoclave",
+                price: 799.99,
+                originalPrice: 999.99,
+                rating: 4.6,
+                reviews: 54,
+                image: "mufid-majnun-Gmu260C-1Mk-unsplash.jpg",
+                category: "Medical Equipment",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 8,
+                name: "Ophthalmoscope",
+                price: 299.99,
+                originalPrice: 349.99,
+                rating: 4.4,
+                reviews: 89,
+                image: "elen-sher-8DCZ8rhkh8M-unsplash.jpg",
+                category: "Medical Equipment",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 9,
+                name: "Blood Pressure Monitor",
+                price: 79.99,
+                originalPrice: 99.99,
+                rating: 4.5,
+                reviews: 167,
+                image: "mockup-graphics-i1iqQRLULlg-unsplash.jpg",
+                category: "Medical Equipment",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 10,
+                name: "Medical Wheel Chair",
+                price: 299.99,
+                originalPrice: 399.99,
+                rating: 4.3,
+                reviews: 78,
+                image: "kristine-wook-Bvx2I5cFIr0-unsplash.jpg",
+                category: "Medical Equipment",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 11,
+                name: "First Aid Box",
+                price: 49.99,
+                originalPrice: 59.99,
+                rating: 4.2,
+                reviews: 134,
+                image: "garo-uzunyan-4-npFikIDGs-unsplash.jpg",
+                category: "Medical Equipment",
+                isNew: false,
+                inStock: true
+            },
+
+            // Diagnostics
+            {
+                id: 12,
+                name: "Dissecting Kit",
+                price: 89.99,
+                originalPrice: 109.99,
+                rating: 4.6,
+                reviews: 92,
+                image: "samuel-hsu-YSOGzjxoF7Q-unsplash.jpg",
+                category: "Diagnostics",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 13,
+                name: "Retinoscope",
+                price: 499.99,
+                originalPrice: 599.99,
+                rating: 4.7,
+                reviews: 43,
+                image: "eyes-on-st-albans-rtqWfZrnijE-unsplash.jpg",
+                category: "Diagnostics",
+                isNew: true,
+                inStock: true
+            },
+            {
+                id: 14,
+                name: "Pulse Oximeter",
+                price: 39.99,
+                originalPrice: 49.99,
+                rating: 4.8,
+                reviews: 203,
+                image: "syed-ali-0rO4cJnimxc-unsplash.jpg",
+                category: "Diagnostics",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 15,
+                name: "Coagulometer",
+                price: 1299.99,
+                originalPrice: 1499.99,
+                rating: 4.9,
+                reviews: 28,
+                image: "Coagulometer.png",
+                category: "Diagnostics",
+                isNew: true,
+                inStock: true
+            },
+            {
+                id: 16,
+                name: "Rapid Test Kit",
+                price: 19.99,
+                originalPrice: 24.99,
+                rating: 4.4,
+                reviews: 186,
+                image: "rapd-test-kit.png",
+                category: "Diagnostics",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 17,
+                name: "Sickle Cell Test Kit",
+                price: 29.99,
+                originalPrice: 39.99,
+                rating: 4.5,
+                reviews: 67,
+                image: "sickle-cell-kit.png",
+                category: "Diagnostics",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 18,
+                name: "Hemocrit Reader",
+                price: 899.99,
+                originalPrice: 1099.99,
+                rating: 4.7,
+                reviews: 34,
+                image: "hemocrit-reader.png",
+                category: "Diagnostics",
+                isNew: false,
+                inStock: true
+            },
+
+            // Accessories
+            {
+                id: 19,
+                name: "TLC Tank",
+                price: 199.99,
+                originalPrice: 249.99,
+                rating: 4.3,
+                reviews: 56,
+                image: "TLC-TANK.png",
+                category: "Accessories",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 20,
+                name: "Wind Vane",
+                price: 399.99,
+                originalPrice: 499.99,
+                rating: 4.2,
+                reviews: 23,
+                image: "wind-vane.png",
+                category: "Accessories",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 21,
+                name: "Spectrophotometer",
+                price: 2999.99,
+                originalPrice: 3499.99,
+                rating: 4.8,
+                reviews: 41,
+                image: "Spectrophotometer.png",
+                category: "Accessories",
+                isNew: true,
+                inStock: true
+            },
+            {
+                id: 22,
+                name: "Binocular Microscope",
+                price: 799.99,
+                originalPrice: 999.99,
+                rating: 4.6,
+                reviews: 78,
+                image: "Binocular-Microscope.png",
+                category: "Accessories",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 23,
+                name: "Inverted Microscope",
+                price: 1599.99,
+                originalPrice: 1899.99,
+                rating: 4.7,
+                reviews: 52,
+                image: "Inverted-Microscope.png",
+                category: "Accessories",
+                isNew: true,
+                inStock: true
+            },
+            {
+                id: 24,
+                name: "Laboratory Centrifuge",
+                price: 1299.99,
+                originalPrice: 1499.99,
+                rating: 4.5,
+                reviews: 63,
+                image: "Laboratory-Centrifuge.png",
+                category: "Accessories",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 25,
+                name: "Digital Overhead Stirrer",
+                price: 699.99,
+                originalPrice: 799.99,
+                rating: 4.4,
+                reviews: 37,
+                image: "Digital-Overhead-Stirrer (1).png",
+                category: "Accessories",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 26,
+                name: "Induction cOil",
+                price: 49.99,
+                originalPrice: 59.99,
+                rating: 4.1,
+                reviews: 84,
+                image: "induction coil.jpeg",
+                category: "Accessories",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 27,
+                name: "Digital Micropipette",
+                price: 299.99,
+                originalPrice: 349.99,
+                rating: 4.6,
+                reviews: 91,
+                image: "micro pipette.jpeg",
+                category: "Accessories",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 28,
+                name: "Hand Tally Counter",
+                price: 19.99,
+                originalPrice: 24.99,
+                rating: 4.3,
+                reviews: 156,
+                image: "",
+                category: "Accessories",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 29,
+                name: "Colony Counter",
+                price: 899.99,
+                originalPrice: 1099.99,
+                rating: 4.7,
+                reviews: 29,
+                image: "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=300&h=300&fit=crop",
+                category: "Accessories",
+                isNew: true,
+                inStock: true
+            },
+
+            // Reagents
+            {
+                id: 30,
+                name: "Nutrient Broth",
+                price: 25.99,
+                originalPrice: 29.99,
+                rating: 4.5,
+                reviews: 112,
+                image: "https://images.unsplash.com/photo-1550572017-edd951aa8e88?w=300&h=300&fit=crop",
+                category: "Reagents",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 31,
+                name: "Nutrient Agar",
+                price: 29.99,
+                originalPrice: 34.99,
+                rating: 4.4,
+                reviews: 98,
+                image: "https://images.unsplash.com/photo-1550572017-edd951aa8e88?w=300&h=300&fit=crop",
+                category: "Reagents",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 32,
+                name: "Muller Hinton Agar",
+                price: 34.99,
+                originalPrice: 39.99,
+                rating: 4.6,
+                reviews: 76,
+                image: "https://images.unsplash.com/photo-1550572017-edd951aa8e88?w=300&h=300&fit=crop",
+                category: "Reagents",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 33,
+                name: "Sabouraud Dextrose Agar",
+                price: 39.99,
+                originalPrice: 44.99,
+                rating: 4.3,
+                reviews: 54,
+                image: "https://images.unsplash.com/photo-1550572017-edd951aa8e88?w=300&h=300&fit=crop",
+                category: "Reagents",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 34,
+                name: "Potato Dextrose Agar",
+                price: 32.99,
+                originalPrice: 37.99,
+                rating: 4.4,
+                reviews: 67,
+                image: "https://images.unsplash.com/photo-1550572017-edd951aa8e88?w=300&h=300&fit=crop",
+                category: "Reagents",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 35,
+                name: "Mannitol Salt Agar",
+                price: 37.99,
+                originalPrice: 42.99,
+                rating: 4.5,
+                reviews: 43,
+                image: "https://images.unsplash.com/photo-1550572017-edd951aa8e88?w=300&h=300&fit=crop",
+                category: "Reagents",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 36,
+                name: "MacConkey Agar",
+                price: 35.99,
+                originalPrice: 40.99,
+                rating: 4.6,
+                reviews: 81,
+                image: "https://images.unsplash.com/photo-1550572017-edd951aa8e88?w=300&h=300&fit=crop",
+                category: "Reagents",
+                isNew: false,
+                inStock: true
+            },
+
+            // Chemicals
+            {
+                id: 37,
+                name: "Ethanol (99.9%)",
+                price: 15.99,
+                originalPrice: 19.99,
+                rating: 4.7,
+                reviews: 134,
+                image: "https://images.unsplash.com/photo-1550572017-edd951aa8e88?w=300&h=300&fit=crop",
+                category: "Chemicals",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 38,
+                name: "Distilled Water",
+                price: 8.99,
+                originalPrice: 12.99,
+                rating: 4.3,
+                reviews: 189,
+                image: "https://images.unsplash.com/photo-1550572017-edd951aa8e88?w=300&h=300&fit=crop",
+                category: "Chemicals",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 39,
+                name: "Sodium Chloride",
+                price: 12.99,
+                originalPrice: 16.99,
+                rating: 4.5,
+                reviews: 97,
+                image: "https://images.unsplash.com/photo-1550572017-edd951aa8e88?w=300&h=300&fit=crop",
+                category: "Chemicals",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 40,
+                name: "Hydrochloric Acid",
+                price: 22.99,
+                originalPrice: 27.99,
+                rating: 4.6,
+                reviews: 73,
+                image: "https://images.unsplash.com/photo-1550572017-edd951aa8e88?w=300&h=300&fit=crop",
+                category: "Chemicals",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 41,
+                name: "Methylene Blue",
+                price: 18.99,
+                originalPrice: 23.99,
+                rating: 4.4,
+                reviews: 86,
+                image: "https://images.unsplash.com/photo-1550572017-edd951aa8e88?w=300&h=300&fit=crop",
+                category: "Chemicals",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 42,
+                name: "Phenol Red",
+                price: 24.99,
+                originalPrice: 29.99,
+                rating: 4.3,
+                reviews: 52,
+                image: "https://images.unsplash.com/photo-1550572017-edd951aa8e88?w=300&h=300&fit=crop",
+                category: "Chemicals",
+                isNew: false,
+                inStock: true
+            },
+
+            // Personal Care
+            {
+                id: 43,
+                name: "Medical Face Masks (50 pcs)",
+                price: 12.99,
+                originalPrice: 16.99,
+                rating: 4.2,
+                reviews: 298,
+                image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300&h=300&fit=crop",
+                category: "Personal Care",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 44,
+                name: "Hand Sanitizer 500ml",
+                price: 9.99,
+                originalPrice: 12.99,
+                rating: 4.3,
+                reviews: 156,
+                image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300&h=300&fit=crop",
+                category: "Personal Care",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 45,
+                name: "Medical Gloves (100 pcs)",
+                price: 19.99,
+                originalPrice: 24.99,
+                rating: 4.4,
+                reviews: 178,
+                image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300&h=300&fit=crop",
+                category: "Personal Care",
+                isNew: false,
+                inStock: true
+            }
+        ];
+
+        let currentCategory = "All Products";
+        let currentSort = "";
+        let currentSearch = "";
+        let wishlist = [];
+
+        // DOM elements
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const searchInput = document.getElementById('search-input');
+        const sortSelect = document.getElementById('sort-select');
+        const categoryButtons = document.getElementById('category-buttons');
+        const productGrid = document.getElementById('product-grid');
+        const noProducts = document.getElementById('no-products');
+        const backToTopBtn = document.getElementById('back-to-top');
+        const footerBackToTop = document.getElementById('footer-back-to-top');
+
+        // Mobile menu toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            const icon = document.getElementById('menu-icon');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Search functionality
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value.toLowerCase();
+            renderProducts();
+        });
+
+        // Sort functionality
+        sortSelect.addEventListener('change', (e) => {
+            currentSort = e.target.value;
+            renderProducts();
+        });
+
+        // Category functionality
+        categoryButtons.addEventListener('click', (e) => {
+            if (e.target.classList.contains('category-btn')) {
+                // Remove active class from all buttons
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.classList.add('bg-white', 'text-gray-700', 'border', 'border-gray-200');
+                    btn.classList.remove('text-white');
+                });
+                
+                // Add active class to clicked button
+                e.target.classList.add('active');
+                e.target.classList.remove('bg-white', 'text-gray-700', 'border', 'border-gray-200');
+                e.target.classList.add('text-white');
+                
+                currentCategory = e.target.dataset.category;
+                renderProducts();
+            }
+        });
+
+        // Wishlist functionality
+        function toggleWishlist(productId) {
+            const index = wishlist.indexOf(productId);
+            if (index > -1) {
+                wishlist.splice(index, 1);
+            } else {
+                wishlist.push(productId);
+            }
+            renderProducts();
+        }
+
+        // Filter and sort products
+        function getFilteredProducts() {
+            let filtered = products.filter(product => {
+                const matchesCategory = currentCategory === "All Products" || product.category === currentCategory;
+                const matchesSearch = product.name.toLowerCase().includes(currentSearch);
+                return matchesCategory && matchesSearch;
+            });
+
+            // Sort products
+            switch (currentSort) {
+                case "popular":
+                    filtered.sort((a, b) => b.reviews - a.reviews);
+                    break;
+                case "latest":
+                    filtered.sort((a, b) => {
+                        if (a.isNew === b.isNew) return 0;
+                        return a.isNew ? -1 : 1;
+                    });
+                    break;
+                case "low":
+                    filtered.sort((a, b) => a.price - b.price);
+                    break;
+                case "high":
+                    filtered.sort((a, b) => b.price - a.price);
+                    break;
+            }
+
+            return filtered;
+        }
+
+        // Render products
+        function renderProducts() {
+            const filteredProducts = getFilteredProducts();
+            
+            if (filteredProducts.length === 0) {
+                productGrid.innerHTML = '';
+                noProducts.classList.remove('hidden');
+                return;
+            }
+
+            noProducts.classList.add('hidden');
+            
+            productGrid.innerHTML = filteredProducts.map((product, index) => `
+                <div class="product-card scale-in bg-white rounded-xl shadow-lg overflow-hidden group" style="animation-delay: ${index * 0.1}s">
+                    <div class="relative overflow-hidden">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-48 object-cover image-hover" />
+                        
+                        <!-- Badges -->
+                        <div class="absolute top-3 left-3 flex flex-col gap-2">
+                            ${product.isNew ? '<span class="bg-green-500 text-white px-2 py-1 rounded-full text-xs font-medium">New</span>' : ''}
+                            ${!product.inStock ? '<span class="bg-red-500 text-white px-2 py-1 rounded-full text-xs font-medium">Out of Stock</span>' : ''}
+                        </div>
+
+                        <!-- Wishlist Button -->
+                        <button onclick="toggleWishlist(${product.id})" class="wishlist-btn absolute top-3 right-3 p-2 bg-white rounded-full shadow-md opacity-0 group-hover:opacity-100 transition-all duration-200">
+                            <i class="fas fa-heart ${wishlist.includes(product.id) ? 'heart-filled' : 'text-gray-400'} text-sm"></i>
+                        </button>
+
+                        <!-- Quick Add to Cart -->
+                        <div class="absolute bottom-3 left-3 right-3 opacity-0 group-hover:opacity-100 transition-all duration-200">
+                            <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg transition-colors flex items-center justify-center gap-2 ${!product.inStock ? 'opacity-50 cursor-not-allowed' : ''}" ${!product.inStock ? 'disabled' : ''}>
+                                <i class="fas fa-shopping-cart"></i>
+                                ${product.inStock ? 'Add to Cart' : 'Out of Stock'}
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-800 mb-2 group-hover:text-blue-600 transition-colors">
+                            ${product.name}
+                        </h3>
+                        
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center space-x-2">
+                                <span class="font-bold text-lg text-blue-600">₦${product.price}</span>
+                                ${product.originalPrice ? `<span class="text-sm text-gray-500 line-through">₦${product.originalPrice}</span>` : ''}
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <span class="text-sm font-medium">${product.rating}</span>
+                                <span class="text-sm text-gray-500">(${product.reviews})</span>
+                            </div>
+                            <span class="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-full border">
+                                ${product.category}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Back to top functionality
+        function handleBackToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        backToTopBtn.addEventListener('click', handleBackToTop);
+        footerBackToTop.addEventListener('click', handleBackToTop);
+
+        // Show/hide back to top button
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        // Initialize
+        renderProducts();
+
+        // Add smooth scrolling and animations on load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add fade-in animation to elements
+            const animatedElements = document.querySelectorAll('.animate-slide-up');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'slideUp 0.6s ease-out forwards';
+                    }
+                });
+            });
+
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        // Newsletter subscription
+        document.addEventListener('click', (e) => {
+            if (e.target.textContent === 'Subscribe') {
+                const emailInput = e.target.previousElementSibling || e.target.parentElement.querySelector('input[type="email"]');
+                if (emailInput && emailInput.value) {
+                    alert('Thank you for subscribing!');
+                    emailInput.value = '';
+                } else {
+                    alert('Please enter a valid email address.');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
